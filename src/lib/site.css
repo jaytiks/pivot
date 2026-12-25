@@ -1,0 +1,236 @@
+/*
+ * Ink green on a cool, pale ground. Green is for what you act on and for measurements; red only for
+ * what does not fit. Logical properties throughout (inline/block, start/end), so the same rules
+ * serve right-to-left languages.
+ */
+@import '@fontsource-variable/familjen-grotesk/wght.css';
+
+:root {
+  --ink: #17251f;
+  --muted: #52615a;
+  --accent: #14684a;
+  --accent-strong: #0d4a34;
+  --on-accent: #fff;
+  --alert: #c8361a;
+  --alert-ink: #9c2710;
+  --alert-tint: #fdebe6;
+  --ground: #edf1ee;
+  --tint: #edf1ee;
+  --line: #d6ded9;
+  --line-strong: #8a9a91;
+  --grid: #e6ece8;
+  --radius: 0.375rem;
+  --font: 'Familjen Grotesk Variable', system-ui, 'Segoe UI', 'Noto Sans Arabic', sans-serif;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--ground);
+}
+h1,
+h2,
+h3 {
+  margin-block: 0 0.75rem;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+[dir='rtl'] :is(h1, h2, h3) {
+  line-height: 1.35;
+}
+h1 {
+  font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+}
+a {
+  color: var(--accent);
+}
+a:hover {
+  color: var(--accent-strong);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+main:focus {
+  outline: none;
+}
+img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+.wrap {
+  inline-size: min(70rem, 100% - 2.5rem);
+  margin-inline: auto;
+}
+.section {
+  padding-block: clamp(2.5rem, 7vw, 5rem);
+}
+.lead {
+  max-inline-size: 40rem;
+  font-size: 1.25rem;
+  color: var(--muted);
+}
+/* A list of entries: give each `li` a picture, a heading with the link, and a line of text. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+  gap: 2.5rem 2rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cards :is(h2, h3) {
+  margin-block: 0.75rem 0.25rem;
+  font-size: 1.375rem;
+}
+.cards p {
+  margin: 0;
+  color: var(--muted);
+}
+.prose {
+  max-inline-size: 42rem;
+}
+.prose > :first-child {
+  margin-block-start: 0;
+}
+.cover {
+  display: block;
+  inline-size: 100%;
+  border-radius: var(--radius);
+}
+.button {
+  display: inline-flex;
+  justify-content: center;
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-inline: 1.5rem;
+  font-weight: 600;
+  color: var(--on-accent);
+  text-decoration: none;
+  background: var(--accent);
+  border-radius: var(--radius);
+}
+.button:hover {
+  color: var(--on-accent);
+  background: var(--accent-strong);
+}
+/* A second-rank button, for tools that sit together. */
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  min-block-size: 2.5rem;
+  padding-inline: 0.875rem;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.quiet:hover:not(:disabled) {
+  color: inherit;
+  background: var(--tint);
+}
+.quiet:disabled {
+  color: var(--line-strong);
+  border-color: var(--line);
+  cursor: default;
+}
+.link {
+  justify-self: start;
+  min-block-size: 1.5rem;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.field {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+}
+.field label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+input,
+select {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  padding-inline: 0.625rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+input[type='color'] {
+  inline-size: 4rem;
+  padding: 0.25rem;
+}
+input::placeholder {
+  color: #66756d;
+}
+input[aria-invalid='true'] {
+  border-color: var(--alert);
+}
+.error {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--alert-ink);
+}
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 1;
+  padding: 0.75rem 1rem;
+  background: var(--ground);
+}
+.skip:not(:focus) {
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media print {
+  body {
+    background: #fff;
+  }
+}

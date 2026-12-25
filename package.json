@@ -1,0 +1,38 @@
+{
+  "name": "house-flipper",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=22"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "start": "gluon start",
+    "seed": "node scripts/seed.js",
+    "gluon": "gluon",
+    "types": "gluon generate:types",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "test": "node --test src/lib/planner/planner.test.js src/lib/ikea/ikea.test.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "@gluon-cms/db-sqlite": "file:vendor/gluon-cms-db-sqlite-0.1.0.tgz",
+    "gluon-cms": "file:vendor/gluon-cms-0.1.0.tgz",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-node": "^6.0.7",
+    "@sveltejs/kit": "^3.5.3",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "svelte": "^5.61.1",
+    "svelte-check": "4.8.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4"
+  }
+}
