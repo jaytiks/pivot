@@ -14,8 +14,33 @@
   const planner = new Planner(opened);
   const plan = $derived(planner.plan);
 
-  /** @type {ReturnType<typeof Canvas> | undefined} */
+  /** Both ways to draw the room: from above, and in 3D. @type {{ zoom: (factor: number) => void, fit: () => void, dropPoint: () => { x: number, y: number } | null } | undefined} */
   let canvas = $state();
+  /** @type {'plan' | 'above' | 'inside'} */
+  let view = $state('plan');
+  /** The 3D view is large, so it is fetched when someone first asks for it. @type {typeof import('./View3D.svelte').default | null} */
+  let View3D = $state.raw(null);
+  let fetching = $state(false);
+  /** The latest choice, for when another button is pressed while the 3D view is still on its way. @type {'plan' | 'above' | 'inside'} */
+  let wanted = 'plan';
+  /** @param {'plan' | 'above' | 'inside'} next */
+  async function look(next) {
+    wanted = next;
+    if (next !== 'plan' && !View3D) {
+      if (fetching) return;
+      fetching = true;
+      try {
+        View3D = (await import('./View3D.svelte')).default;
+      } catch {
+        planner.message = 'The 3D view could not be loaded. Check your connection and try again.';
+        return;
+      } finally {
+        fetching = false;
+      }
+    }
+    view = wanted;
+  }
+  const views = /** @type {const} */ ([['plan', 'Plan'], ['above', '3D'], ['inside', 'Walk in']]);
   /** On a narrow screen one panel shows at a time. */
   let panel = $state('add');
   let saved = $state(true);
@@ -102,7 +127,14 @@
   </section>
 
   <div class="stage">
-    <Canvas bind:this={canvas} {planner} />
+    {#if view !== 'plan' && View3D}
+      <View3D bind:this={canvas} {planner} inside={view === 'inside'} />
+    {:else}
+      <Canvas bind:this={canvas} {planner} />
+    {/if}
+    <div class="views" role="group" aria-label="How to see the room" aria-busy={fetching}>
+      {#each views as [value, text] (value)}<button type="button" aria-pressed={view === value} onclick={() => look(value)}>{text}</button>{/each}
+    </div>
     <div class="zoom">
       <button type="button" aria-label="Zoom in" onclick={() => canvas?.zoom(1.25)}>+</button>
       <button type="button" aria-label="Zoom out" onclick={() => canvas?.zoom(0.8)}>−</button>
@@ -183,15 +215,26 @@
     min-inline-size: 0;
     min-block-size: 0;
   }
+  .views {
+    inset-block-end: 1rem;
+    inset-inline-start: 1rem;
+  }
+  .views[aria-busy='true'] {
+    cursor: progress;
+  }
   .zoom {
-    position: absolute;
     inset-block-end: 1rem;
     inset-inline-end: 1rem;
+  }
+  .views,
+  .zoom {
+    position: absolute;
     display: flex;
     background: #fff;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius);
   }
+  .views button,
   .zoom button {
     min-inline-size: 2.75rem;
     min-block-size: 2.75rem;
@@ -203,14 +246,23 @@
     border: 0;
     cursor: pointer;
   }
+  .views button + button,
   .zoom button + button {
     border-inline-start: 1px solid var(--line);
   }
+  .views button[aria-pressed='true'] {
+    color: var(--on-accent);
+    background: var(--accent);
+  }
+  .share,
+  .unsaved {
+    z-index: 1;
+  }
   .message {
     position: absolute;
-    inset-block-end: 1rem;
+    inset-block-end: 4.5rem;
     inset-inline-start: 1rem;
-    max-inline-size: calc(100% - 14rem);
+    max-inline-size: calc(100% - 2rem);
     margin: 0;
   }
   .message.shown {

@@ -55,7 +55,7 @@
       <button type="button" class="quiet" onclick={() => planner.duplicate(item.id)}>Duplicate</button>
       <button type="button" class="quiet remove" onclick={() => planner.removeSelected()}>Remove</button>
     </div>
-    <p class="hint">Turned {item.r}°. Drag the round handle for other angles. Hold Alt while dragging to stop pieces snapping together.</p>
+    <p class="hint">Turned {item.r}°. On the plan, drag the round handle for other angles. Hold Alt while dragging to stop pieces snapping together.</p>
     <button type="button" class="link" onclick={() => (planner.selectedId = null)}>Back to the room</button>
   </div>
 {:else if opening}

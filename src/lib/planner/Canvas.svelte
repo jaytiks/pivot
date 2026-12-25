@@ -1,5 +1,5 @@
 <script>
-  import { bounds, gaps, keepInside, middle, nearestWall, snap } from './geometry.js';
+  import { bounds, gaps, keepInside, middle, nearestWall } from './geometry.js';
   import RoomShell from './RoomShell.svelte';
   import FurnitureSymbol from './FurnitureSymbol.svelte';
   import { toItem } from './planner.svelte.js';
@@ -125,10 +125,7 @@
       item.r = ((Math.round(degrees / step) * step) % 360 + 360) % 360;
       Object.assign(item, keepInside(item, room));
     } else {
-      const wanted = { ...item, x: Math.round(at.x + current.dx), y: Math.round(at.y + current.dy) };
-      const free = { ...wanted, ...keepInside(wanted, room) };
-      const placed = e.altKey ? free : { ...free, ...snap(free, room, planner.others(item.id).filter((o) => !flat.includes(o.symbol)), 9 * px) };
-      Object.assign(item, keepInside(placed, room));
+      Object.assign(item, planner.settle(item, { x: at.x + current.dx, y: at.y + current.dy }, e.altKey ? 0 : 9 * px));
     }
     moving = true;
   }
@@ -186,9 +183,8 @@
     if (!drag?.product.width || !svg) return null;
     const at = toRoom(drag.clientX, drag.clientY);
     if (at.x < 0 || at.y < 0 || at.x > room.width || at.y > room.length) return null;
-    const item = { ...toItem(drag.product), x: Math.round(at.x), y: Math.round(at.y) };
-    const inside = { ...item, ...keepInside(item, room) };
-    return { ...inside, ...snap(inside, room, plan.items.filter((o) => !flat.includes(o.symbol)), 9 * px) };
+    const item = toItem(drag.product);
+    return { ...item, ...planner.settle(item, at, 9 * px) };
   });
   /** Where the dragged piece would land, or null when it is not over the room. */
   export const dropPoint = () => {

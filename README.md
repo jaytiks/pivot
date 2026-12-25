@@ -18,9 +18,12 @@ pnpm types   # after every change to cms.config.js
 - `cms.config.js`: the content model and who may do what
 - `src/lib/planner/`: the planner
   - `geometry.js`, `units.js`, `plan.js`: the rules, without any interface, tested in `planner.test.js`
+  - `solid.js`: the room and furniture as solid shapes for 3D, tested in `solid.test.js`
   - `planner.svelte.js`: the open plan, its changes and undo
   - `Canvas.svelte`, `Catalogue.svelte`, `Inspector.svelte`: the three parts of the screen
-  - `FurnitureSymbol.svelte`: how each kind of furniture is drawn. A new kind also goes in `symbols.js`
+  - `View3D.svelte`: the room in 3D, with three.js. It is only downloaded when someone opens it
+  - `FurnitureSymbol.svelte`: how each kind of furniture is drawn. A new kind also goes in `symbols.js`, and
+    gets its solid shape in `parts()` in `solid.js`
 - `src/lib/blocks/`: one component for each page section
 - `src/lib/ikea/`: IKEA's countries, and how its measurements become a size and shape (`measure.js`)
 - `src/lib/server/ikea.js`, `src/routes/ikea/`: the live lookups on IKEA's website
@@ -31,6 +34,18 @@ pnpm types   # after every change to cms.config.js
 Rooms are kept in the visitor's browser (`localStorage`), not in the database. **Share** makes a link
 that carries the whole plan after the `#`, which browsers do not send to the server. A room keeps its
 own copy of each piece's size, so changing the catalogue does not alter rooms already planned.
+
+## The room in 3D
+
+**3D** shows the room from above and **Walk in** from eye height (160 cm). Both show the same plan as the
+drawing, so a change in one is a change in all.
+
+- Pieces have their real width, depth and height. What is in between is a likeness of that kind of
+  furniture, not the product itself: IKEA's own 3D models are not used.
+- Where a height is not known, the usual one for that kind of furniture is shown.
+- A plan does not hold the height of doors and windows. Doors are drawn 205 cm high, and windows from 90 to
+  210 cm, lower in a low room (`openingHeights` in `solid.js`).
+- Bedding is drawn on beds, and a mattress may stand higher than the bed's own height.
 
 ## The live IKEA catalogue
 

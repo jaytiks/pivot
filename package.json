@@ -18,18 +18,20 @@
     "gluon": "gluon",
     "types": "gluon generate:types",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
-    "test": "node --test src/lib/planner/planner.test.js src/lib/ikea/ikea.test.js"
+    "test": "node --test src/lib/planner/planner.test.js src/lib/planner/solid.test.js src/lib/ikea/ikea.test.js"
   },
   "dependencies": {
     "@fontsource-variable/familjen-grotesk": "^5.3.1",
     "@gluon-cms/db-sqlite": "file:vendor/gluon-cms-db-sqlite-0.1.0.tgz",
     "gluon-cms": "file:vendor/gluon-cms-0.1.0.tgz",
-    "sharp": "0.35.6"
+    "sharp": "0.35.6",
+    "three": "0.188.0"
   },
   "devDependencies": {
     "@sveltejs/adapter-node": "^6.0.7",
     "@sveltejs/kit": "^3.5.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/three": "0.188.0",
     "svelte": "^5.61.1",
     "svelte-check": "4.8.1",
     "typescript": "^5.9.3",

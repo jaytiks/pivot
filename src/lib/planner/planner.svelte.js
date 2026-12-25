@@ -1,6 +1,7 @@
 // The open plan: its state, every change to it, and undo.
-import { blocksDoor, fitsRoom, freeSpot, keepInside, keepOnWall, overlap, wallLength } from './geometry.js';
+import { blocksDoor, fitsRoom, freeSpot, keepInside, keepOnWall, overlap, snap, wallLength } from './geometry.js';
 import { newId } from './plan.js';
+import { flat } from './symbols.js';
 
 /** @typedef {import('./plan.js').Plan} Plan */
 /** @typedef {import('./plan.js').Item} Item */
@@ -86,6 +87,16 @@ export class Planner {
     if (!key || key !== this.#last.key || now - this.#last.time > TOGETHER) this.#remember(before);
     this.#last = { key, time: now };
     this.plan.updated = now;
+  }
+
+  /** Where a piece goes when it is held at a point: inside the room, and pulled to what is closer than `reach`. @param {Item} item @param {{ x: number, y: number }} at @param {number} reach */
+  settle(item, at, reach) {
+    const { room } = this.plan;
+    const wanted = { ...item, x: Math.round(at.x), y: Math.round(at.y) };
+    const free = { ...wanted, ...keepInside(wanted, room) };
+    if (!reach) return { x: free.x, y: free.y };
+    const near = this.others(item.id).filter((o) => !flat.includes(o.symbol));
+    return keepInside({ ...free, ...snap(free, room, near, reach) }, room);
   }
 
   /** A drag changes the plan many times, and is undone as one. */
