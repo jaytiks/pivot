@@ -3,7 +3,5 @@ packages:
 onlyBuiltDependencies:
   - "@libsql/client"
 overrides:
-  # The adapter asks npm for this package, which is not published yet.
-  "@gluon-cms/drizzle": "file:vendor/gluon-cms-drizzle-0.1.0.tgz"
-  # GHSA-67mh-4wv8-2f99: the same override as Gluon's own workspace.
+  # GHSA-67mh-4wv8-2f99: drizzle-kit pulls an old esbuild.
   "@esbuild-kit/core-utils>esbuild": "0.25.12"
