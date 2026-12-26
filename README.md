@@ -1,4 +1,4 @@
-# House Flipper
+# Pivot!
 
 A room planner: enter a room's size, place IKEA furniture or your own in it to scale, and see what
 fits. Built with SvelteKit and Gluon CMS. The site, the admin panel (`/admin`) and the REST API
@@ -24,6 +24,8 @@ pnpm types   # after every change to cms.config.js
   - `View3D.svelte`: the room in 3D, with three.js. It is only downloaded when someone opens it
   - `FurnitureSymbol.svelte`: how each kind of furniture is drawn. A new kind also goes in `symbols.js`, and
     gets its solid shape in `parts()` in `solid.js`
+- `src/lib/Logo.svelte`: the logo in the header; `static/favicon.svg` is its small version. The name beside
+  it is the site name, set in the admin panel under Site settings
 - `src/lib/blocks/`: one component for each page section
 - `src/lib/ikea/`: IKEA's countries, and how its measurements become a size and shape (`measure.js`)
 - `src/lib/server/ikea.js`, `src/routes/ikea/`: the live lookups on IKEA's website

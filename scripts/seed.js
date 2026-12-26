@@ -66,7 +66,7 @@ const categories = [
 ];
 
 async function seed() {
-  const siteName = 'House Flipper';
+  const siteName = 'Pivot!';
 
   for (const [i, [name, ikeaKey, symbol]] of categories.entries()) await entry('categories', { ikeaKey, symbol, order: (i + 1) * 10 }, { [defaultLocale]: { name } });
 

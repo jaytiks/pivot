@@ -2,6 +2,7 @@
   import { afterNavigate } from '$app/navigation';
   import { page } from '$app/state';
   import { LivePreview } from 'gluon-cms/components';
+  import Logo from '#lib/Logo.svelte';
   import MenuLinks from '#lib/MenuLinks.svelte';
   import { locales } from '#lib/locales.js';
   import { basePath, localePath, texts } from '#lib/site.js';
@@ -34,7 +35,7 @@
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href={localePath(data.locale, '/')}>{data.settings?.siteName}</a>
+    <a class="brand" href={localePath(data.locale, '/')}><Logo />{data.settings?.siteName}</a>
     <button aria-expanded={open} aria-controls="menu" onclick={() => (open = !open)}>{t.openMenu}</button>
     <div class={['menu', open && 'open']} id="menu">
       <nav aria-label={t.menu}><MenuLinks items={data.navigation?.items} locale={data.locale} /></nav>
@@ -108,8 +109,9 @@
     padding-block: 0.75rem;
   }
   .brand {
+    gap: 0.625rem;
     margin-inline-end: auto;
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     font-weight: 700;
     color: var(--ink);
     text-decoration: none;
